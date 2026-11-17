@@ -2,6 +2,13 @@
 
 Kept in the shape of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), dated rather than numbered, and with no `Unreleased` section — a skill is read at whatever revision you have checked out, so whatever is on the default branch is what every reader already has, and a section for work that has landed but not shipped would never close. The rule lives in the [versioning](https://github.com/rokokol/versioning-skill) skill, which owns what has no version
 
+## 2026-11-17
+
+### Fixed
+
+- `references/ops.md` names the build sandbox as the second half of "where you are watching from": NixOS supplies `/bin/sh` in the sandbox and a runner's Nix does not, so a fixture script written with `#!/bin/sh` is green locally and `bad interpreter` in CI, and `--option sandbox-paths ''` reproduces the runner's side
+- `references/ops.md` also asks for `-L` on `nix flake check` in `build.yml`, because without it a failed derivation reports its last eight log lines, which are the teardown rather than the cause
+
 ## 2026-10-24
 
 ### Fixed
