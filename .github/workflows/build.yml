@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # The pin guard runs inside check-templates.sh, on this file among others
       - name: check-templates.sh (self-testing lint)
         run: nix develop --no-write-lock-file -c ./check-templates.sh
